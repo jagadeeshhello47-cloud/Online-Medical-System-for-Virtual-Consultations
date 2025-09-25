@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediConnect Virtual - Online Medical System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h2>🏥 MediConnect</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-section="dashboard">Dashboard</a>
+                <a href="#" class="nav-link" data-section="appointments">Appointments</a>
+                <a href="#" class="nav-link" data-section="consultations">Consultations</a>
+                <a href="#" class="nav-link" data-section="records">Medical Records</a>
+                <a href="#" class="nav-link" data-section="prescriptions">Prescriptions</a>
+            </nav>
+            <div class="user-profile">
+                <div class="role-selector">
+                    <select id="user-role">
+                        <option value="patient">Patient</option>
+                        <option value="doctor">Doctor</option>
+                        <option value="admin">Admin</option>
+                        <option value="pharmacist">Pharmacist</option>
+                    </select>
+                </div>
+                <span id="user-name">Dr. Sarah Johnson</span>
+                <div class="user-avatar">SJ</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="dashboard-header">
+                <h1>Welcome to MediConnect Virtual</h1>
+                <p class="subtitle">Your comprehensive virtual healthcare platform</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-info">
+                        <h3>12</h3>
+                        <p>Today's Appointments</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3>248</h3>
+                        <p>Active Patients</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💊</div>
+                    <div class="stat-info">
+                        <h3>35</h3>
+                        <p>Pending Prescriptions</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-info">
+                        <h3>89</h3>
+                        <p>Medical Reports</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="action-buttons">
+                    <button class="action-btn primary" onclick="showSection('appointments')">
+                        📅 Schedule Appointment
+                    </button>
+                    <button class="action-btn secondary" onclick="startConsultation()">
+                        📹 Start Consultation
+                    </button>
+                    <button class="action-btn tertiary" onclick="showSection('records')">
+                        📋 View Records
+                    </button>
+                    <button class="action-btn quaternary" onclick="showSection('prescriptions')">
+                        💊 Manage Prescriptions
+                    </button>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h2>Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">👨‍⚕️</div>
+                        <div class="activity-content">
+                            <p><strong>Dr. Smith</strong> completed consultation with John Doe</p>
+                            <span class="activity-time">2 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">💊</div>
+                        <div class="activity-content">
+                            <p>Prescription sent to <strong>City Pharmacy</strong></p>
+                            <span class="activity-time">4 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">📋</div>
+                        <div class="activity-content">
+                            <p>Lab results uploaded for <strong>Patient ID: 12453</strong></p>
+                            <span class="activity-time">6 hours ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointments Section -->
+        <section id="appointments" class="content-section">
+            <div class="section-header">
+                <h1>Appointment Management</h1>
+                <button class="btn primary" onclick="openModal('appointment-modal')">
+                    + Book New Appointment
+                </button>
+            </div>
+
+            <div class="appointment-filters">
+                <input type="date" id="appointment-date" class="filter-input">
+                <select class="filter-select">
+                    <option>All Doctors</option>
+                    <option>Dr. Sarah Johnson</option>
+                    <option>Dr. Michael Brown</option>
+                    <option>Dr. Emily Davis</option>
+                </select>
+                <select class="filter-select">
+                    <option>All Status</option>
+                    <option>Scheduled</option>
+                    <option>Completed</option>
+                    <option>Cancelled</option>
+                </select>
+            </div>
+
+            <div class="appointments-grid">
+                <div class="appointment-card scheduled">
+                    <div class="appointment-time">10:00 AM</div>
+                    <div class="appointment-info">
+                        <h3>John Doe</h3>
+                        <p>General Consultation</p>
+                        <p>Dr. Sarah Johnson</p>
+                    </div>
+                    <div class="appointment-status">Scheduled</div>
+                    <div class="appointment-actions">
+                        <button class="btn-small success">Join</button>
+                        <button class="btn-small warning">Reschedule</button>
+                        <button class="btn-small danger">Cancel</button>
+                    </div>
+                </div>
+
+                <div class="appointment-card completed">
+                    <div class="appointment-time">09:30 AM</div>
+                    <div class="appointment-info">
+                        <h3>Jane Smith</h3>
+                        <p>Follow-up Consultation</p>
+                        <p>Dr. Michael Brown</p>
+                    </div>
+                    <div class="appointment-status">Completed</div>
+                    <div class="appointment-actions">
+                        <button class="btn-small primary">View Report</button>
+                    </div>
+                </div>
+
+                <div class="appointment-card pending">
+                    <div class="appointment-time">11:30 AM</div>
+                    <div class="appointment-info">
+                        <h3>Robert Wilson</h3>
+                        <p>Cardiac Consultation</p>
+                        <p>Dr. Emily Davis</p>
+                    </div>
+                    <div class="appointment-status">Pending</div>
+                    <div class="appointment-actions">
+                        <button class="btn-small primary">Confirm</button>
+                        <button class="btn-small danger">Decline</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consultations Section -->
+        <section id="consultations" class="content-section">
+            <div class="section-header">
+                <h1>Virtual Consultations</h1>
+                <button class="btn success" onclick="startNewConsultation()">
+                    📹 Start New Consultation
+                </button>
+            </div>
+
+            <div class="consultation-room">
+                <div class="video-container">
+                    <div class="video-main">
+                        <div class="video-placeholder">
+                            <div class="video-icon">📹</div>
+                            <p>Click "Start Consultation" to begin video call</p>
+                        </div>
+                    </div>
+                    <div class="video-controls">
+                        <button class="control-btn" id="mute-btn">🎤</button>
+                        <button class="control-btn" id="video-btn">📹</button>
+                        <button class="control-btn" id="screen-share-btn">🖥️</button>
+                        <button class="control-btn danger" id="end-call-btn">📞</button>
+                    </div>
+                </div>
+
+                <div class="consultation-sidebar">
+                    <div class="patient-info">
+                        <h3>Patient Information</h3>
+                        <div class="info-item">
+                            <label>Name:</label>
+                            <span>John Doe</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Age:</label>
+                            <span>35 years</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Gender:</label>
+                            <span>Male</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Blood Group:</label>
+                            <span>O+</span>
+                        </div>
+                    </div>
+
+                    <div class="consultation-notes">
+                        <h3>Consultation Notes</h3>
+                        <textarea placeholder="Add your consultation notes here..." rows="8"></textarea>
+                        <button class="btn primary">Save Notes</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Medical Records Section -->
+        <section id="records" class="content-section">
+            <div class="section-header">
+                <h1>Medical Records</h1>
+                <button class="btn primary" onclick="openModal('record-modal')">
+                    + Add New Record
+                </button>
+            </div>
+
+            <div class="records-search">
+                <input type="text" placeholder="Search patient records..." class="search-input">
+                <select class="filter-select">
+                    <option>All Record Types</option>
+                    <option>Lab Reports</option>
+                    <option>Prescriptions</option>
+                    <option>Consultation Notes</option>
+                    <option>X-Rays</option>
+                </select>
+            </div>
+
+            <div class="records-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Record Type</th>
+                            <th>Date</th>
+                            <th>Doctor</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>John Doe</td>
+                            <td>Blood Test</td>
+                            <td>2024-03-15</td>
+                            <td>Dr. Sarah Johnson</td>
+                            <td><span class="status-badge available">Available</span></td>
+                            <td>
+                                <button class="btn-icon" title="View">👁️</button>
+                                <button class="btn-icon" title="Download">⬇️</button>
+                                <button class="btn-icon" title="Share">📤</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Jane Smith</td>
+                            <td>X-Ray</td>
+                            <td>2024-03-14</td>
+                            <td>Dr. Michael Brown</td>
+                            <td><span class="status-badge pending">Processing</span></td>
+                            <td>
+                                <button class="btn-icon" title="View">👁️</button>
+                                <button class="btn-icon" title="Download">⬇️</button>
+                                <button class="btn-icon" title="Share">📤</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Robert Wilson</td>
+                            <td>ECG Report</td>
+                            <td>2024-03-13</td>
+                            <td>Dr. Emily Davis</td>
+                            <td><span class="status-badge available">Available</span></td>
+                            <td>
+                                <button class="btn-icon" title="View">👁️</button>
+                                <button class="btn-icon" title="Download">⬇️</button>
+                                <button class="btn-icon" title="Share">📤</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Prescriptions Section -->
+        <section id="prescriptions" class="content-section">
+            <div class="section-header">
+                <h1>E-Prescriptions</h1>
+                <button class="btn primary" onclick="openModal('prescription-modal')">
+                    + Create Prescription
+                </button>
+            </div>
+
+            <div class="prescription-stats">
+                <div class="stat-item">
+                    <span class="stat-number">24</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">156</span>
+                    <span class="stat-label">Dispensed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Expired</span>
+                </div>
+            </div>
+
+            <div class="prescriptions-list">
+                <div class="prescription-card">
+                    <div class="prescription-header">
+                        <h3>Prescription #RX001234</h3>
+                        <span class="status-badge pending">Pending</span>
+                    </div>
+                    <div class="prescription-details">
+                        <p><strong>Patient:</strong> John Doe</p>
+                        <p><strong>Doctor:</strong> Dr. Sarah Johnson</p>
+                        <p><strong>Date:</strong> March 15, 2024</p>
+                        <p><strong>Pharmacy:</strong> City Medical Pharmacy</p>
+                    </div>
+                    <div class="medication-list">
+                        <div class="medication-item">
+                            <span class="med-name">Amoxicillin 500mg</span>
+                            <span class="med-dosage">Take 3 times daily for 7 days</span>
+                        </div>
+                        <div class="medication-item">
+                            <span class="med-name">Paracetamol 650mg</span>
+                            <span class="med-dosage">Take as needed for pain (max 4 times/day)</span>
+                        </div>
+                    </div>
+                    <div class="prescription-actions">
+                        <button class="btn-small primary">Send to Pharmacy</button>
+                        <button class="btn-small secondary">Edit</button>
+                        <button class="btn-small danger">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Appointment Booking -->
+    <div id="appointment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book New Appointment</h2>
+                <span class="close" onclick="closeModal('appointment-modal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form class="appointment-form">
+                    <div class="form-group">
+                        <label>Patient Name</label>
+                        <input type="text" placeholder="Enter patient name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Doctor</label>
+                        <select required>
+                            <option value="">Select Doctor</option>
+                            <option>Dr. Sarah Johnson</option>
+                            <option>Dr. Michael Brown</option>
+                            <option>Dr. Emily Davis</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <select required>
+                            <option value="">Select Time</option>
+                            <option>09:00 AM</option>
+                            <option>10:00 AM</option>
+                            <option>11:00 AM</option>
+                            <option>02:00 PM</option>
+                            <option>03:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Consultation Type</label>
+                        <select required>
+                            <option value="">Select Type</option>
+                            <option>General Consultation</option>
+                            <option>Follow-up</option>
+                            <option>Emergency</option>
+                            <option>Specialist Consultation</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn secondary" onclick="closeModal('appointment-modal')">Cancel</button>
+                        <button type="submit" class="btn primary">Book Appointment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
